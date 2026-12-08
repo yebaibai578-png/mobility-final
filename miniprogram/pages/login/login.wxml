@@ -1,0 +1,25 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-logo">考</view>
+    <view class="brand-title">考期</view>
+    <view class="muted">把考试倒计时，拆成每天该做的事</view>
+  </view>
+
+  <view class="card">
+    <view class="form-item">
+      <view class="label">账号</view>
+      <input class="input" value="{{username}}" placeholder="请输入账号" bindinput="onUsername" />
+    </view>
+    <view class="form-item">
+      <view class="label">密码</view>
+      <input class="input" password value="{{password}}" placeholder="至少 6 位" bindinput="onPassword" />
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <view class="btn" bindtap="submit">{{loading ? '请稍候…' : (isRegister ? '注册并登录' : '登录')}}</view>
+    <view class="switch" bindtap="toggleMode">{{isRegister ? '已有账号，去登录' : '没有账号？去注册'}}</view>
+  </view>
+
+  <view class="muted tip">演示账号：demo / 123456</view>
+</view>
