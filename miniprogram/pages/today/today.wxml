@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card">
+    <view class="row">
+      <view>
+        <view class="title">今天要复习 {{total}} 分钟</view>
+        <view class="muted mt-s">已完成 {{done}} 分钟 · {{tasks.length}} 个任务</view>
+      </view>
+      <view class="percent">{{percent}}%</view>
+    </view>
+    <view class="bar">
+      <view class="bar-inner" style="width: {{percent}}%"></view>
+    </view>
+  </view>
+
+  <!-- 加载态 -->
+  <view wx:if="{{loading}}" class="card empty">
+    <view class="muted">加载中…</view>
+  </view>
+
+  <!-- 错误态：断网 / 后端没启动 -->
+  <view wx:elif="{{error}}" class="card empty">
+    <view class="muted">{{error}}</view>
+    <view class="btn ghost mt" bindtap="load">重试</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{tasks.length === 0}}" class="card empty">
+    <view class="muted">今天还没有任务</view>
+    <view class="btn mt" bindtap="generate">按考试生成计划</view>
+  </view>
+
+  <!-- 任务列表 -->
+  <block wx:else>
+    <view
+      wx:for="{{tasks}}"
+      wx:key="id"
+      class="card"
+      data-index="{{index}}"
+      bindtap="onTapTask"
+    >
+      <view class="row">
+        <view class="task-name">{{item.subject_name}}</view>
+        <view class="tag {{item.status}}">{{item.status_text}}</view>
+      </view>
+      <view class="muted mt-s">{{item.minutes}} 分钟 · 点击可标记完成或顺延</view>
+    </view>
+
+    <view class="btn ghost" bindtap="generate">重新生成今日计划</view>
+  </block>
+</view>
