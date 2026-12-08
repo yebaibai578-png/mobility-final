@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ./backend
+    container_name: kaoqi-api
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=change-me-in-production
+    volumes:
+      # 数据库文件挂到宿主机，删容器不丢数据（附录 Q27 就考这个）
+      - ./data:/data
