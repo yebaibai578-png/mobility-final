@@ -1,0 +1,39 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="card empty">
+    <view class="muted">加载中…</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="card empty">
+    <view class="muted">{{error}}</view>
+    <view class="btn ghost mt" bindtap="load">重试</view>
+  </view>
+
+  <block wx:elif="{{user}}">
+    <view class="card">
+      <view class="row">
+        <view>
+          <view class="title">{{user.username}}</view>
+          <view class="muted mt-s">已登录</view>
+        </view>
+        <view class="tag done">正常</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">每天能复习多少分钟</view>
+      <view class="muted mt-s">排程按这个数字分配，改了之后要重新生成计划</view>
+      <view class="form-item mt">
+        <input class="input" type="number" value="{{dailyMinutes}}" bindinput="onDaily" />
+      </view>
+      <view class="btn ghost" bindtap="saveDaily">保存</view>
+    </view>
+
+    <view class="card">
+      <view class="title">关于</view>
+      <view class="muted mt-s">考期 · 把考试倒计时拆成每天该做的事</view>
+      <view class="muted mt-s">移动项目开发期末作品 · v0.1.0</view>
+    </view>
+
+    <view class="btn ghost" bindtap="logout">退出登录</view>
+  </block>
+</view>

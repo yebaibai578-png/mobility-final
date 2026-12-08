@@ -1,0 +1,65 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="card empty">
+    <view class="muted">加载中…</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="card empty">
+    <view class="muted">{{error}}</view>
+    <view class="btn ghost mt" bindtap="load">重试</view>
+  </view>
+
+  <block wx:elif="{{summary}}">
+    <!-- 总体进度 -->
+    <view class="card">
+      <view class="row">
+        <view>
+          <view class="title">总体进度</view>
+          <view class="muted mt-s">已完成 {{summary.total_done_minutes}} / {{summary.total_plan_minutes}} 分钟</view>
+        </view>
+        <view class="percent">{{rate}}%</view>
+      </view>
+      <view class="bar">
+        <view class="bar-inner" style="width: {{rate}}%"></view>
+      </view>
+    </view>
+
+    <!-- 各科投入 -->
+    <view class="card">
+      <view class="title">各科投入</view>
+      <view wx:if="{{summary.subjects.length === 0}}" class="muted mt">还没有科目</view>
+      <view wx:for="{{summary.subjects}}" wx:key="subject_id" class="subject-row">
+        <view class="subject-name">{{item.subject_name}}</view>
+        <view class="subject-chart">
+          <view class="chart">
+            <view class="chart-bar" style="height: {{item.bar}}%"></view>
+          </view>
+        </view>
+        <view class="subject-value">{{item.done_minutes}}/{{item.total_minutes}}</view>
+      </view>
+    </view>
+
+    <!-- 预测 -->
+    <view class="card forecast {{forecast.on_track ? 'ok' : 'warn'}}">
+      <view class="row">
+        <view class="title">考前预测</view>
+        <view class="tag {{forecast.on_track ? 'done' : 'part'}}">
+          {{forecast.on_track ? '来得及' : '有点紧'}}
+        </view>
+      </view>
+      <view class="muted mt-s">{{forecast.message}}</view>
+      <view class="divider"></view>
+      <view class="row muted">
+        <view>近 7 天速度</view>
+        <view>{{forecast.speed_minutes_per_day}} 分钟/天</view>
+      </view>
+      <view class="row muted mt-s">
+        <view>还没复习</view>
+        <view>{{forecast.remaining_minutes}} 分钟</view>
+      </view>
+      <view class="row muted mt-s">
+        <view>距最近考试</view>
+        <view>{{forecast.days_left}} 天</view>
+      </view>
+    </view>
+  </block>
+</view>
