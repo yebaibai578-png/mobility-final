@@ -28,6 +28,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python seed.py                                   # 灌演示数据（账号 demo / 123456）
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 # 前端
