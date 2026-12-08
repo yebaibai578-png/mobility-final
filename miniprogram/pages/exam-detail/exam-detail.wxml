@@ -1,0 +1,75 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <view class="label">考试名称</view>
+      <input class="input" value="{{form.name}}" placeholder="例如：高等数学" bindinput="onName" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">考试日期</view>
+      <picker mode="date" value="{{form.exam_date}}" bindchange="onDate">
+        <view class="picker">{{form.exam_date || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label">备注（可选）</view>
+      <input class="input" value="{{form.note}}" placeholder="例如：闭卷，带计算器" bindinput="onNote" />
+    </view>
+
+    <view wx:if="{{error}}" class="muted" style="color:#e05b1f">{{error}}</view>
+    <view class="btn mt" bindtap="save">{{isEdit ? '保存修改' : '创建考试'}}</view>
+  </view>
+
+  <block wx:if="{{isEdit}}">
+    <view class="card">
+      <view class="row">
+        <view class="title">复习科目</view>
+        <view class="muted">{{subjects.length}} 个</view>
+      </view>
+      <view class="muted mt-s">长按科目可删除</view>
+
+      <view wx:if="{{subjects.length === 0}}" class="muted mt">还没有科目，先加一个</view>
+
+      <view
+        wx:for="{{subjects}}"
+        wx:key="id"
+        class="row mt"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+        bindlongpress="removeSubject"
+      >
+        <view>
+          <view>{{item.name}}</view>
+          <view class="muted">权重 {{item.weight}} · 预计 {{item.total_minutes}} 分钟</view>
+        </view>
+        <view class="tag todo">长按删</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">添加科目</view>
+
+      <view class="form-item mt">
+        <view class="label">科目 / 章节名</view>
+        <input class="input" value="{{subjectForm.name}}" placeholder="例如：微分方程" bindinput="onSubjectName" />
+      </view>
+
+      <view class="form-item">
+        <view class="label">重要程度（权重）</view>
+        <picker range="{{weightList}}" value="{{weightIndex}}" bindchange="onWeightChange">
+          <view class="picker">{{weightList[weightIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="label">预计要复习多少分钟</view>
+        <input class="input" type="number" value="{{subjectForm.total_minutes}}" bindinput="onSubjectMinutes" />
+      </view>
+
+      <view class="btn ghost" bindtap="addSubject">添加科目</view>
+    </view>
+
+    <view class="btn" bindtap="generate">按这些科目生成计划</view>
+  </block>
+</view>
