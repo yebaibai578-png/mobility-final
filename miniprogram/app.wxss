@@ -1,0 +1,210 @@
+/* 全局样式：所有页面共用这一套，保证"字体、间距、配色一致"（界面 6 分就看这个） */
+
+page {
+  background: #f5f6fa;
+  color: #1f2329;
+  font-size: 28rpx;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 24rpx 24rpx 60rpx;
+}
+
+/* 卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(20, 30, 60, 0.04);
+}
+
+.card.empty {
+  text-align: center;
+  padding: 60rpx 28rpx;
+}
+
+/* 排版 */
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.muted {
+  font-size: 24rpx;
+  color: #8a9099;
+}
+
+.mt {
+  margin-top: 24rpx;
+}
+
+.mt-s {
+  margin-top: 8rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.divider {
+  height: 1rpx;
+  background: #eef0f4;
+  margin: 20rpx 0;
+}
+
+/* 按钮 */
+.btn {
+  background: #4a6cf7;
+  color: #ffffff;
+  border-radius: 999rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 30rpx;
+}
+
+.btn.ghost {
+  background: #eef1fe;
+  color: #4a6cf7;
+}
+
+.btn.small {
+  padding: 10rpx 28rpx;
+  font-size: 26rpx;
+  display: inline-block;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+}
+
+/* 进度条 */
+.bar {
+  height: 14rpx;
+  background: #eef0f4;
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin-top: 20rpx;
+}
+
+.bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #6f8cff, #4a6cf7);
+  border-radius: 999rpx;
+  transition: width 0.3s;
+}
+
+/* 状态标签 */
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  white-space: nowrap;
+}
+
+.tag.todo {
+  background: #f0f1f5;
+  color: #8a9099;
+}
+
+.tag.part {
+  background: #fff4e5;
+  color: #c77700;
+}
+
+.tag.done {
+  background: #e8f7ee;
+  color: #1a9b52;
+}
+
+/* 任务行 */
+.task-name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.percent {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #4a6cf7;
+}
+
+/* 表单 */
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item .label {
+  font-size: 26rpx;
+  color: #8a9099;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  background: #f5f6fa;
+  border-radius: 14rpx;
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+}
+
+.picker {
+  background: #f5f6fa;
+  border-radius: 14rpx;
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+  color: #1f2329;
+}
+
+/* 统计页柱状图：纯 flex 画，不用 echarts，真机不会白屏 */
+.chart {
+  height: 120rpx;
+  display: flex;
+  align-items: flex-end;
+  background: #f7f8fb;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.chart-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #8aa2ff, #4a6cf7);
+  border-radius: 10rpx 10rpx 0 0;
+  min-height: 4rpx;
+}
+
+.subject-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.subject-name {
+  width: 200rpx;
+  font-size: 26rpx;
+}
+
+.subject-chart {
+  flex: 1;
+}
+
+.subject-value {
+  width: 140rpx;
+  text-align: right;
+  font-size: 22rpx;
+  color: #8a9099;
+}
+
+/* 预测卡片 */
+.forecast.ok .title {
+  color: #1a9b52;
+}
+
+.forecast.warn .title {
+  color: #e05b1f;
+}
