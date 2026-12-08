@@ -5,7 +5,7 @@ from sqlmodel import Session, select
 
 from app.db import get_session
 from app.models import User
-from app.schemas import LoginIn, RegisterIn, TokenOut, UserOut
+from app.schemas import LoginIn, RegisterIn, TokenOut, UserOut, UserPatchIn
 from app.security import create_access_token, get_current_user, hash_password, verify_password
 
 router = APIRouter()
@@ -35,4 +35,17 @@ def login(data: LoginIn, session: Session = Depends(get_session)):
 
 @router.get("/me", response_model=UserOut, summary="当前登录用户")
 def me(current: User = Depends(get_current_user)):
+    return UserOut(id=current.id, username=current.username, daily_minutes=current.daily_minutes)
+
+
+@router.put("/me", response_model=UserOut, summary="修改个人设置（每日可用时长）")
+def update_me(
+    data: UserPatchIn,
+    session: Session = Depends(get_session),
+    current: User = Depends(get_current_user),
+):
+    current.daily_minutes = data.daily_minutes
+    session.add(current)
+    session.commit()
+    session.refresh(current)
     return UserOut(id=current.id, username=current.username, daily_minutes=current.daily_minutes)

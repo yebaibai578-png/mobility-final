@@ -28,6 +28,10 @@ class UserOut(BaseModel):
     daily_minutes: int
 
 
+class UserPatchIn(BaseModel):
+    daily_minutes: int = Field(ge=30, le=720)
+
+
 # ---------- 考试 ----------
 class ExamIn(BaseModel):
     name: str = Field(min_length=1, max_length=50)

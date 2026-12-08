@@ -69,3 +69,17 @@ def patch_task(
     session.commit()
     session.refresh(task)
     return _to_task_out(session, task)
+
+
+@router.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT, summary="删除任务")
+def delete_task(
+    task_id: int,
+    session: Session = Depends(get_session),
+    user: User = Depends(get_current_user),
+):
+    task = session.get(Task, task_id)
+    if task is None or task.user_id != user.id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="任务不存在")
+    session.delete(task)
+    session.commit()
+    return None
