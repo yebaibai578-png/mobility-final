@@ -15,6 +15,9 @@ from app.models import Exam, Subject, Task, User
 # 部分完成按一半时间计入"已复习"，比全算完成保守，宁可多排一点
 PARTIAL_FACTOR = 0.5
 
+# 单条任务最小时长：不足 15 分钟的小任务不值得单独开一次书
+MIN_TASK_MINUTES = 15
+
 
 def done_minutes(session: Session, user_id: int) -> dict[int, int]:
     """统计每个科目已经复习了多少分钟。"""
@@ -64,12 +67,40 @@ def generate_plan(session: Session, user: User, today: Optional[date] = None) ->
 
         weight_sum = sum(s.weight * remaining[s.id] for s in active)
 
+        # 先按份额算出每科今天该做多少，凑不够 15 分钟的先放一边
+        today_plan: list[tuple[Subject, int]] = []
         for subject in active:
             share = user.daily_minutes * (subject.weight * remaining[subject.id]) / weight_sum
             minutes = int(share // 5 * 5)  # 取整到 5 分钟，任务看起来干净
             minutes = min(minutes, remaining[subject.id])
-            if minutes <= 0:
-                continue
+            if minutes >= MIN_TASK_MINUTES:
+                today_plan.append((subject, minutes))
+
+        # 每科都不够一次有效复习时，别把今天浪费掉：
+        # 把当天整块时间给"权重 × 剩余量"最大的那一科，保证进度不断档
+        if not today_plan:
+            top = max(active, key=lambda s: s.weight * remaining[s.id])
+            minutes = min(user.daily_minutes // 5 * 5, remaining[top.id])
+            if minutes >= MIN_TASK_MINUTES:
+                today_plan.append((top, minutes))
+
+        # 零头回收：取整到 5 分钟会剩下一些时间，别浪费，补给最需要的那一科
+        if today_plan:
+            used = sum(minutes for _, minutes in today_plan)
+            leftover = user.daily_minutes - used
+            if leftover >= 5:
+                top_subject = max(
+                    today_plan, key=lambda p: p[0].weight * remaining[p[0].id]
+                )[0]
+                planned = {s.id: m for s, m in today_plan}
+                room = remaining[top_subject.id] - planned[top_subject.id]
+                extra = min(leftover // 5 * 5, room)
+                if extra >= 5:
+                    today_plan = [
+                        (s, m + extra if s.id == top_subject.id else m) for s, m in today_plan
+                    ]
+
+        for subject, minutes in today_plan:
             session.add(
                 Task(user_id=user.id, subject_id=subject.id, plan_date=day, minutes=minutes)
             )
