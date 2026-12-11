@@ -19,10 +19,30 @@
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/today/today", "text": "今日" },
-      { "pagePath": "pages/exams/exams", "text": "考试" },
-      { "pagePath": "pages/stats/stats", "text": "统计" },
-      { "pagePath": "pages/mine/mine", "text": "我的" }
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日",
+        "iconPath": "images/today.png",
+        "selectedIconPath": "images/today-active.png"
+      },
+      {
+        "pagePath": "pages/exams/exams",
+        "text": "考试",
+        "iconPath": "images/exams.png",
+        "selectedIconPath": "images/exams-active.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计",
+        "iconPath": "images/stats.png",
+        "selectedIconPath": "images/stats-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/mine.png",
+        "selectedIconPath": "images/mine-active.png"
+      }
     ]
   },
   "style": "v2",
