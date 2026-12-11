@@ -18,5 +18,13 @@ dist/
 .DS_Store
 Thumbs.db
 
+# 微信开发者工具的本地私有配置（每人机器不同，不要提交）
+project.private.config.json
+
 # 打包产物
 *.zip
+
+# 录屏与演示素材（体积大，不要进历史）
+*.mp4
+*.mov
+*.avi
