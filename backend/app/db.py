@@ -17,6 +17,20 @@ def init_db() -> None:
     from app import models  # noqa: F401
 
     SQLModel.metadata.create_all(engine)
+    _run_migrations()
+
+
+def _run_migrations() -> None:
+    """最小迁移：create_all 只建新表，不会给已有的表加列，这里手动补。
+
+    目前只处理一种情况：tasks 表缺 actual_minutes 列（老数据库升级用）。
+    数据量小、SQLite 不支持复杂迁移，所以用 PRAGMA 查列 + ALTER TABLE 就够了。
+    """
+    with engine.connect() as conn:
+        columns = [row[1] for row in conn.exec_driver_sql("PRAGMA table_info(tasks)")]
+        if "actual_minutes" not in columns:
+            conn.exec_driver_sql("ALTER TABLE tasks ADD COLUMN actual_minutes INTEGER")
+            conn.commit()
 
 
 def get_session():

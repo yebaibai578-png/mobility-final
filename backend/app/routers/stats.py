@@ -59,7 +59,9 @@ def forecast(
     recent_minutes = 0
     for task in tasks:
         if since <= task.plan_date <= today and task.status in ("done", "part"):
-            recent_minutes += task.minutes if task.status == "done" else task.minutes // 2
+            # 和统计口径一致：有实际时长就用实际，没有就用计划时长
+            base = task.actual_minutes if task.actual_minutes is not None else task.minutes
+            recent_minutes += base if task.status == "done" else base // 2
     speed = recent_minutes // 7
 
     done = scheduler.done_minutes(session, user.id)

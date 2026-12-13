@@ -20,13 +20,18 @@ MIN_TASK_MINUTES = 15
 
 
 def done_minutes(session: Session, user_id: int) -> dict[int, int]:
-    """统计每个科目已经复习了多少分钟。"""
+    """统计每个科目已经复习了多少分钟。
+
+    优先用"实际完成时长"（用户手动填的），没填才退回计划时长——
+    这样用户改过实际用时的任务不会被多算或少算。
+    """
     done: dict[int, int] = {}
     for task in session.exec(select(Task).where(Task.user_id == user_id)).all():
+        base = task.actual_minutes if task.actual_minutes is not None else task.minutes
         if task.status == "done":
-            done[task.subject_id] = done.get(task.subject_id, 0) + task.minutes
+            done[task.subject_id] = done.get(task.subject_id, 0) + base
         elif task.status == "part":
-            done[task.subject_id] = done.get(task.subject_id, 0) + int(task.minutes * PARTIAL_FACTOR)
+            done[task.subject_id] = done.get(task.subject_id, 0) + int(base * PARTIAL_FACTOR)
     return done
 
 

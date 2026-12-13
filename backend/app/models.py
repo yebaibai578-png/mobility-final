@@ -55,6 +55,8 @@ class Task(SQLModel, table=True):
     user_id: int = Field(foreign_key="users.id", index=True)
     subject_id: int = Field(foreign_key="subjects.id", index=True)
     plan_date: date = Field(index=True)
-    minutes: int = Field(ge=0)
+    minutes: int = Field(ge=0)  # 计划时长
+    # 实际做了多少分钟：可空。空 = 没记录，统计时退回用计划时长
+    actual_minutes: Optional[int] = Field(default=None, ge=0)
     status: str = Field(default="todo", max_length=10)
     created_at: datetime = Field(default_factory=utcnow)

@@ -69,12 +69,14 @@ class TaskOut(BaseModel):
     subject_name: str
     plan_date: date
     minutes: int
+    actual_minutes: Optional[int] = None
     status: str
 
 
 class TaskPatchIn(BaseModel):
     status: Optional[Literal["todo", "part", "done"]] = None
     plan_date: Optional[date] = None
+    actual_minutes: Optional[int] = Field(default=None, ge=0, le=1440)
 
 
 class GenerateOut(BaseModel):

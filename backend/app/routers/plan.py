@@ -27,6 +27,7 @@ def _to_task_out(session: Session, task: Task) -> TaskOut:
         subject_name=subject.name if subject else "（已删除）",
         plan_date=task.plan_date,
         minutes=task.minutes,
+        actual_minutes=task.actual_minutes,
         status=task.status,
     )
 
@@ -62,6 +63,11 @@ def patch_task(
 
     if data.status is not None:
         task.status = data.status
+        if data.status == "todo":
+            # 打回"未做"时清掉实际时长，避免统计里留着上次的脏数据
+            task.actual_minutes = None
+    if data.actual_minutes is not None:
+        task.actual_minutes = data.actual_minutes
     if data.plan_date is not None:
         task.plan_date = data.plan_date
 
