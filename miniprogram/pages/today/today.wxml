@@ -42,7 +42,7 @@
         <view class="task-name">{{item.subject_name}}</view>
         <view class="tag {{item.status}}">{{item.status_text}}</view>
       </view>
-      <view class="muted mt-s">{{item.minutes}} 分钟 · 点击可标记完成或顺延</view>
+      <view class="muted mt-s">{{item.minutes}} 分钟{{item.actual_text}} · 点击可标记完成或顺延</view>
     </view>
 
     <view class="btn ghost" bindtap="generate">重新生成今日计划</view>
