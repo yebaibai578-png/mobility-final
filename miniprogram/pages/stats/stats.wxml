@@ -61,5 +61,7 @@
         <view>{{forecast.days_left}} 天</view>
       </view>
     </view>
+
+    <view class="btn ghost" bindtap="copyReport">复制周报</view>
   </block>
 </view>
