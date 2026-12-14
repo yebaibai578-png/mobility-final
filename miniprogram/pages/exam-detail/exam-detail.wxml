@@ -70,6 +70,7 @@
       <view class="btn ghost" bindtap="addSubject">添加科目</view>
     </view>
 
-    <view class="btn" bindtap="generate">按这些科目生成计划</view>
+    <view wx:if="{{expired}}" class="muted">这场考试已经结束，不再生成新计划</view>
+    <view wx:else class="btn" bindtap="generate">按这些科目生成计划</view>
   </block>
 </view>

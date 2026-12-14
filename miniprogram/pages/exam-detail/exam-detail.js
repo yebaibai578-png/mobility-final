@@ -1,5 +1,5 @@
 const { request } = require('../../utils/request');
-const { todayStr } = require('../../utils/date');
+const { todayStr, daysUntil } = require('../../utils/date');
 
 Page({
   data: {
@@ -11,6 +11,7 @@ Page({
     weightList: ['1（次要）', '2', '3（一般）', '4', '5（最重要）'],
     weightIndex: 2,
     loading: false,
+    expired: false, // 考试日期已过：不再提供"生成计划"
     error: '',
   },
 
@@ -33,6 +34,7 @@ Page({
       .then((exam) => {
         this.setData({
           form: { name: exam.name, exam_date: exam.exam_date, note: exam.note || '' },
+          expired: daysUntil(exam.exam_date) < 0,
           loading: false,
         });
       })
@@ -76,7 +78,10 @@ Page({
 
     if (this.data.isEdit) {
       request(`/api/exams/${this.data.id}`, { method: 'PUT', data: payload })
-        .then(() => wx.showToast({ title: '已保存', icon: 'none' }))
+        .then(() => {
+          this.setData({ expired: daysUntil(payload.exam_date) < 0 });
+          wx.showToast({ title: '已保存', icon: 'none' });
+        })
         .catch((err) => this.setData({ error: err.message }));
       return;
     }
