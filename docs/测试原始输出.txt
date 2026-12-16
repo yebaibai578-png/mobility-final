@@ -1,0 +1,45 @@
+PASS  健康检查
+PASS  正常注册  | 201
+PASS  重复用户名 400  | 400
+PASS  空用户名 422  | 422
+PASS  密码不足 6 位 422  | 422
+PASS  错误密码 401  | 401
+PASS  未带 token 401  | 401
+PASS  伪造 token 401  | 401
+PASS  无科目统计不除零  | {'total_done_minutes': 0, 'total_plan_minutes': 0, 'completion_rate': 0.0, 'subjects': []}
+PASS  无数据预测不报错  | 最近 7 天还没有完成记录，先打卡几天再看预测
+PASS  无科目生成返回 0  | {'created': 0}
+PASS  空考试名 422  | 422
+PASS  超长考试名 422  | 422
+PASS  非法日期 422  | 422
+PASS  正常新增考试  | {'name': '高等数学', 'exam_date': '2026-12-25', 'note': '闭卷', 'id': 1}
+PASS  权重超范围 422  | 422
+PASS  时长负数 422  | 422
+PASS  空科目名 422  | 422
+PASS  新增 2 个科目
+PASS  生成计划  | created=7
+PASS  重复生成不翻倍（幂等）  | 2 -> 2
+PASS  今日任务字段完整  | n=2
+PASS  最小任务粒度 >= 15 分钟  | [105, 15]
+PASS  统计计划总量  | 420
+PASS  无完成记录时预测不报错  | 最近 7 天还没有完成记录，先打卡几天再看预测
+PASS  打卡并记录实际时长  | {'id': 1, 'subject_id': 1, 'subject_name': '级数', 'plan_date': '2026-12-15', 'minutes': 105, 'actual_minutes': 12, 'status': 'done'}
+PASS  统计按实际时长计算  | 实际记 12，计划是 105
+PASS  实际时长超范围 422  | 422
+PASS  实际时长非数字 422  | 422
+PASS  打回未开始清空实际时长
+PASS  部分完成按一半计入  | 10
+PASS  任务顺延到明天  | 2026-12-16
+PASS  删除任务 204  | 204
+PASS  重复删除 404  | 404
+PASS  越权查看考试 404  | 404
+PASS  越权删除考试 404  | 404
+PASS  越权查看科目返回空
+PASS  删除考试 204  | 204
+PASS  删除后考试列表为空
+PASS  级联后科目为空
+PASS  级联后今日任务为空
+PASS  未知路径 404  | 404
+PASS  非法 JSON 422  | 422
+
+合计 43 项，通过 43 项，失败 0 项
