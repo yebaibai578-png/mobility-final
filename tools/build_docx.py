@@ -23,7 +23,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-OUT = DOCS / "开发文档-考期.docx"
+OUT = DOCS / "数科242-2024210222084-叶睿-开发文档.docx"
 
 TITLES = [
     "一、引言", "二、需求分析", "三、总体设计", "四、详细设计", "五、数据库设计",
@@ -141,8 +141,8 @@ cover_par("2026—2027 学年第一学期期末考试", 13, False, SONG, 0, 60)
 cover_par("《移动项目开发》课程", 16, True, HEI, 0, 8)
 cover_par("开发文档", 30, True, HEI, 0, 80)
 cover_par("项目名称：考期——期末复习排程小程序", 14, False, SONG, 0, 20)
-cover_par("专业班级：数据科学与大数据技术 ＿＿＿＿＿＿", 14, False, SONG, 0, 20)
-cover_par("学　　号：＿＿＿＿＿＿　　姓　名：＿＿＿＿＿＿", 14, False, SONG, 0, 20)
+cover_par("专业班级：数据科学与大数据技术 数科242", 14, False, SONG, 0, 20)
+cover_par("学　　号：2024210222084　　姓　名：叶睿", 14, False, SONG, 0, 20)
 cover_par("指导教师：＿＿＿＿＿＿", 14, False, SONG, 0, 20)
 cover_par("2026 年 12 月", 14, False, SONG, 40, 0)
 
