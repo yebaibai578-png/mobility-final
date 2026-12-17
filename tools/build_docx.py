@@ -137,15 +137,16 @@ def cover_par(text, size=14, bold=False, east=SONG, space_before=0, space_after=
 
 
 # ---------------- 封面 ----------------
-cover_par("杭州师范大学  数学学院", 18, True, HEI, 60, 10)
-cover_par("2026—2027 学年第一学期期末考试", 13, False, SONG, 0, 60)
-cover_par("《移动项目开发》课程", 16, True, HEI, 0, 8)
-cover_par("开发文档", 30, True, HEI, 0, 80)
-cover_par("项目名称：考期——期末复习排程小程序", 14, False, SONG, 0, 20)
-cover_par("专业班级：数据科学与大数据技术 数科242", 14, False, SONG, 0, 20)
-cover_par("学　　号：2024210222084　　姓　名：叶睿", 14, False, SONG, 0, 20)
-cover_par("指导教师：马国春", 14, False, SONG, 0, 20)
-cover_par("2026 年 12 月", 14, False, SONG, 40, 0)
+cover_par("杭州师范大学  数学学院", 18, True, HEI, 50, 8)
+cover_par("2026—2027 学年第 一 学期期末考试", 13, False, SONG, 0, 36)
+cover_par("《移动项目开发》课程期末考核", 16, True, HEI, 0, 6)
+cover_par("开发文档", 28, True, HEI, 0, 50)
+cover_par("项目名称：考期——期末复习排程小程序", 14, False, SONG, 0, 14)
+cover_par("任课教师：马国春", 14, False, SONG, 0, 14)
+cover_par("班　级：数据科学与大数据技术 数科242", 14, False, SONG, 0, 14)
+cover_par("学　号：2024210222084　　姓　名：叶睿　　得分：＿＿", 14, False, SONG, 0, 14)
+cover_par("考核方法：软件开发 + 开发文档 + 现场答辩（40% + 30% + 30%）", 12, False, SONG, 0, 40)
+cover_par("2026 年 12 月", 14, False, SONG, 0, 0)
 
 # ---------------- 第二节：目录 + 正文 ----------------
 sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -192,6 +193,50 @@ for title in TITLES:
     )
     run = para.add_run(title + "\t" + str(pages.get(title, "")))
     set_run(run, SONG, EN, Pt(12))
+
+doc.add_page_break()
+
+# ---------------- 题目、摘要、关键词（按课程论文格式样本） ----------------
+tp = doc.add_paragraph()
+tp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+tp.paragraph_format.first_line_indent = Pt(0)
+tp.paragraph_format.space_before = Pt(6)
+tp.paragraph_format.space_after = Pt(6)
+tr = tp.add_run("考期——期末复习排程小程序")
+set_run(tr, SONG, EN, Pt(16), True)  # 三号宋体加粗
+
+sp = doc.add_paragraph()
+sp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+sp.paragraph_format.first_line_indent = Pt(0)
+sp.paragraph_format.space_after = Pt(18)
+sr = sp.add_run("——《移动项目开发》期末考核开发文档")
+set_run(sr, SONG, EN, Pt(14), True)  # 四号宋体加粗
+
+ABSTRACT = (
+    "针对大学生期末复习中计划粗糙、计划中断后不会重排、难以判断复习进度等问题，"
+    "本文设计并实现了一个微信小程序“考期”及其后端服务。系统按“权重×剩余量”把各科复习量"
+    "分摊到每天，支持完成/部分完成/未完成三态打卡并记录实际用时，基于近7天完成速度预测考前"
+    "能否复习完。后端采用 FastAPI + SQLite，使用 JWT 与 bcrypt 完成鉴权和密码保护，所有接口"
+    "按用户隔离。系统包含 6 个页面、21 个接口，并通过 43 项接口测试，覆盖空输入、网络失败、"
+    "非法输入和重复提交四类边界情况。"
+)
+
+KAI, WU = "楷体", Pt(10.5)  # 五号楷体
+ap = doc.add_paragraph()
+ap.paragraph_format.first_line_indent = Pt(21)
+ap.paragraph_format.line_spacing = 1.5
+ar = ap.add_run("摘要：")
+set_run(ar, KAI, EN, WU, True)
+ar2 = ap.add_run(ABSTRACT)
+set_run(ar2, KAI, EN, WU)
+
+kp = doc.add_paragraph()
+kp.paragraph_format.first_line_indent = Pt(21)
+kp.paragraph_format.line_spacing = 1.5
+kr = kp.add_run("关键词：")
+set_run(kr, KAI, EN, WU, True)
+kr2 = kp.add_run("期末复习； 排程算法； 微信小程序； FastAPI； 数据统计")
+set_run(kr2, KAI, EN, WU)
 
 doc.add_page_break()
 
