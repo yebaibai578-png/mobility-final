@@ -144,7 +144,7 @@ cover_par("开发文档", 30, True, HEI, 0, 80)
 cover_par("项目名称：考期——期末复习排程小程序", 14, False, SONG, 0, 20)
 cover_par("专业班级：数据科学与大数据技术 数科242", 14, False, SONG, 0, 20)
 cover_par("学　　号：2024210222084　　姓　名：叶睿", 14, False, SONG, 0, 20)
-cover_par("指导教师：＿＿＿＿＿＿", 14, False, SONG, 0, 20)
+cover_par("指导教师：马国春", 14, False, SONG, 0, 20)
 cover_par("2026 年 12 月", 14, False, SONG, 40, 0)
 
 # ---------------- 第二节：目录 + 正文 ----------------
