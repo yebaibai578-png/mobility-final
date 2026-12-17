@@ -9,6 +9,7 @@
 """
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,7 +24,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-OUT = DOCS / "数科242-2024210222084-叶睿-开发文档.docx"
+OUT = Path(os.environ.get("DOCX_OUT") or (DOCS / "数科242-2024210222084-叶睿-开发文档.docx"))
 
 TITLES = [
     "一、引言", "二、需求分析", "三、总体设计", "四、详细设计", "五、数据库设计",
