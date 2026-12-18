@@ -1,39 +1,44 @@
 .login-page {
-  padding: 80rpx 40rpx;
+  padding: 72rpx 40rpx;
 }
 
 .brand {
   text-align: center;
-  margin-bottom: 60rpx;
+  margin-bottom: 56rpx;
 }
 
 .brand-logo {
-  width: 120rpx;
-  height: 120rpx;
+  width: 124rpx;
+  height: 124rpx;
   margin: 0 auto 24rpx;
-  border-radius: 32rpx;
-  background: linear-gradient(135deg, #6f8cff, #4a6cf7);
-  color: #fff;
-  font-size: 56rpx;
+  border-radius: 26rpx 32rpx 28rpx 34rpx;
+  background: #F8E7A6;
+  border: 2rpx solid #4B3F32;
+  color: #3E342A;
+  font-size: 60rpx;
+  font-weight: 700;
   line-height: 120rpx;
   text-align: center;
+  box-shadow: 0 6rpx 0 rgba(75, 63, 50, 0.16);
+  transform: rotate(-3deg);
 }
 
 .brand-title {
-  font-size: 44rpx;
-  font-weight: 600;
+  font-size: 46rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
   margin-bottom: 8rpx;
 }
 
 .error {
-  color: #e05b1f;
+  color: #B85C4A;
   font-size: 24rpx;
   margin-bottom: 20rpx;
 }
 
 .switch {
   text-align: center;
-  color: #4a6cf7;
+  color: #6B7C3C;
   font-size: 26rpx;
   margin-top: 28rpx;
 }

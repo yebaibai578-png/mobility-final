@@ -9,15 +9,15 @@
   ],
   "window": {
     "navigationBarTitleText": "考期",
-    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarBackgroundColor": "#F5EFE1",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f6fa"
+    "backgroundColor": "#F5EFE1"
   },
   "tabBar": {
-    "color": "#8a9099",
-    "selectedColor": "#4a6cf7",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "white",
+    "color": "#9C8E79",
+    "selectedColor": "#5E6D3A",
+    "backgroundColor": "#F8F2E4",
+    "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/today/today",

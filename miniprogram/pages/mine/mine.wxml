@@ -5,7 +5,7 @@
 
   <view wx:elif="{{error}}" class="card empty">
     <view class="muted">{{error}}</view>
-    <view class="btn ghost mt" bindtap="load">重试</view>
+    <view class="btn ghost mt" hover-class="btn-hover" bindtap="load">重试</view>
   </view>
 
   <block wx:elif="{{user}}">
@@ -25,7 +25,7 @@
       <view class="form-item mt">
         <input class="input" type="number" value="{{dailyMinutes}}" bindinput="onDaily" />
       </view>
-      <view class="btn ghost" bindtap="saveDaily">保存</view>
+      <view class="btn ghost" hover-class="btn-hover" bindtap="saveDaily">保存</view>
     </view>
 
     <view class="card">
@@ -34,6 +34,6 @@
       <view class="muted mt-s">移动项目开发期末作品 · v0.1.0</view>
     </view>
 
-    <view class="btn ghost" bindtap="logout">退出登录</view>
+    <view class="btn ghost" hover-class="btn-hover" bindtap="logout">退出登录</view>
   </block>
 </view>

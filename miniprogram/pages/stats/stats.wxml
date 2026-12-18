@@ -5,7 +5,7 @@
 
   <view wx:elif="{{error}}" class="card empty">
     <view class="muted">{{error}}</view>
-    <view class="btn ghost mt" bindtap="load">重试</view>
+    <view class="btn ghost mt" hover-class="btn-hover" bindtap="load">重试</view>
   </view>
 
   <block wx:elif="{{summary}}">
@@ -30,8 +30,8 @@
       <view wx:for="{{summary.subjects}}" wx:key="subject_id" class="subject-row">
         <view class="subject-name">{{item.subject_name}}</view>
         <view class="subject-chart">
-          <view class="chart">
-            <view class="chart-bar" style="height: {{item.bar}}%"></view>
+          <view class="hbar">
+            <view class="hbar-inner" style="width: {{item.bar}}%"></view>
           </view>
         </view>
         <view class="subject-value">{{item.done_minutes}}/{{item.total_minutes}}</view>
@@ -62,6 +62,6 @@
       </view>
     </view>
 
-    <view class="btn ghost" bindtap="copyReport">复制周报</view>
+    <view class="btn ghost" hover-class="btn-hover" bindtap="copyReport">复制周报</view>
   </block>
 </view>

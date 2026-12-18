@@ -18,7 +18,7 @@
     </view>
 
     <view wx:if="{{error}}" class="muted" style="color:#e05b1f">{{error}}</view>
-    <view class="btn mt" bindtap="save">{{isEdit ? '保存修改' : '创建考试'}}</view>
+    <view class="btn mt" hover-class="btn-hover" bindtap="save">{{isEdit ? '保存修改' : '创建考试'}}</view>
   </view>
 
   <block wx:if="{{isEdit}}">
@@ -67,10 +67,10 @@
         <input class="input" type="number" value="{{subjectForm.total_minutes}}" bindinput="onSubjectMinutes" />
       </view>
 
-      <view class="btn ghost" bindtap="addSubject">添加科目</view>
+      <view class="btn ghost" hover-class="btn-hover" bindtap="addSubject">添加科目</view>
     </view>
 
     <view wx:if="{{expired}}" class="muted">这场考试已经结束，不再生成新计划</view>
-    <view wx:else class="btn" bindtap="generate">按这些科目生成计划</view>
+    <view wx:else class="btn" hover-class="btn-hover" bindtap="generate">按这些科目生成计划</view>
   </block>
 </view>

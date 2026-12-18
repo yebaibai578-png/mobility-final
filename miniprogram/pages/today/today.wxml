@@ -1,5 +1,6 @@
 <view class="container">
-  <view class="card">
+  <view class="card note">
+    <view class="pin"></view>
     <view class="row">
       <view>
         <view class="title">今天要复习 {{total}} 分钟</view>
@@ -20,13 +21,13 @@
   <!-- 错误态：断网 / 后端没启动 -->
   <view wx:elif="{{error}}" class="card empty">
     <view class="muted">{{error}}</view>
-    <view class="btn ghost mt" bindtap="load">重试</view>
+    <view class="btn ghost mt" hover-class="btn-hover" bindtap="load">重试</view>
   </view>
 
   <!-- 空状态 -->
   <view wx:elif="{{tasks.length === 0}}" class="card empty">
     <view class="muted">今天还没有任务</view>
-    <view class="btn mt" bindtap="generate">按考试生成计划</view>
+    <view class="btn mt" hover-class="btn-hover" bindtap="generate">按考试生成计划</view>
   </view>
 
   <!-- 任务列表 -->
@@ -34,17 +35,22 @@
     <view
       wx:for="{{tasks}}"
       wx:key="id"
-      class="card"
+      class="card task-card {{item.status}}"
       data-index="{{index}}"
       bindtap="onTapTask"
+      hover-class="card-hover"
+      hover-stay-time="80"
     >
       <view class="row">
-        <view class="task-name">{{item.subject_name}}</view>
+        <view class="task-left">
+          <view class="check {{item.status}}">{{item.status === 'done' ? '✓' : (item.status === 'part' ? '…' : '')}}</view>
+          <view class="task-name">{{item.subject_name}}</view>
+        </view>
         <view class="tag {{item.status}}">{{item.status_text}}</view>
       </view>
-      <view class="muted mt-s">{{item.minutes}} 分钟{{item.actual_text}} · 点击可标记完成或顺延</view>
+      <view class="muted mt-s">{{item.minutes}} 分钟{{item.actual_text}} · 点击标记完成或顺延</view>
     </view>
 
-    <view class="btn ghost" bindtap="generate">重新生成今日计划</view>
+    <view class="btn ghost" hover-class="btn-hover" bindtap="generate">重新生成今日计划</view>
   </block>
 </view>

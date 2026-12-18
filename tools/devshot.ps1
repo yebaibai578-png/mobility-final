@@ -10,6 +10,23 @@ public class DevShot {
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int n);
+  [DllImport("user32.dll")] public static extern void SwitchToThisWindow(IntPtr hWnd, bool alt);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title);
+  public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
+  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr lParam);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, System.Text.StringBuilder sb, int n);
+  public static IntPtr FindByTitle(string needle) {
+    IntPtr found = IntPtr.Zero;
+    EnumWindows((h, l) => {
+      if (!IsWindowVisible(h)) return true;
+      var sb = new System.Text.StringBuilder(256);
+      GetWindowText(h, sb, 256);
+      if (sb.ToString().Contains(needle)) { found = h; return false; }
+      return true;
+    }, IntPtr.Zero);
+    return found;
+  }
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT r);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int X, int Y);
   [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extraInfo);
@@ -20,8 +37,13 @@ public class DevShot {
 
 function Get-DevWindow {
   $p = Get-Process | Where-Object { $_.ProcessName -match 'devtools|微信' -and $_.MainWindowTitle -ne '' } | Select-Object -First 1
-  if (-not $p) { throw 'DevTools window not found' }
-  return $p
+  if ($p) { return $p }
+  # 有时进程的主窗口标题为空，按窗口标题找
+  $h = [DevShot]::FindByTitle("kaoqi")
+  if ($h -ne [IntPtr]::Zero) {
+    return [pscustomobject]@{ MainWindowHandle = $h; ProcessName = '微信开发者工具' }
+  }
+  throw 'DevTools window not found'
 }
 
 function Focus-Dev {
@@ -29,7 +51,8 @@ function Focus-Dev {
   $h = $p.MainWindowHandle
   [DevShot]::ShowWindow($h, 9) | Out-Null
   [DevShot]::SetForegroundWindow($h) | Out-Null
-  Start-Sleep -Milliseconds 400
+  [DevShot]::SwitchToThisWindow($h, $true)
+  Start-Sleep -Milliseconds 500
 }
 
 function Capture-Full([string]$out) {

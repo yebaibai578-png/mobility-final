@@ -4,7 +4,7 @@
       <view class="title">我的考试</view>
       <view class="muted mt-s">长按可删除</view>
     </view>
-    <view class="btn small" bindtap="create">新增</view>
+    <view class="btn small" hover-class="btn-hover" bindtap="create">新增</view>
   </view>
 
   <view wx:if="{{loading}}" class="card empty">
@@ -13,12 +13,12 @@
 
   <view wx:elif="{{error}}" class="card empty">
     <view class="muted">{{error}}</view>
-    <view class="btn ghost mt" bindtap="load">重试</view>
+    <view class="btn ghost mt" hover-class="btn-hover" bindtap="load">重试</view>
   </view>
 
   <view wx:elif="{{exams.length === 0}}" class="card empty">
     <view class="muted">还没有考试，先建一场</view>
-    <view class="btn mt" bindtap="create">新增考试</view>
+    <view class="btn mt" hover-class="btn-hover" bindtap="create">新增考试</view>
   </view>
 
   <block wx:else>

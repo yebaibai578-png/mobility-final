@@ -11,9 +11,9 @@ from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "miniprogram" / "images"
 SIZE = 81
-GRAY = (138, 144, 153)
-BLUE = (74, 108, 247)
-W = 5  # 线宽
+GRAY = (156, 142, 121)  # 未选中：暖棕灰
+BLUE = (94, 109, 58)  # 选中：橄榄绿
+W = 4  # 线宽
 
 
 def draw_icon(kind: str, color, size: int = SIZE) -> Image.Image:

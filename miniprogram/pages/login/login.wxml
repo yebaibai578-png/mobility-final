@@ -17,7 +17,7 @@
 
     <view wx:if="{{error}}" class="error">{{error}}</view>
 
-    <view class="btn" bindtap="submit">{{loading ? '请稍候…' : (isRegister ? '注册并登录' : '登录')}}</view>
+    <view class="btn" hover-class="btn-hover" bindtap="submit">{{loading ? '请稍候…' : (isRegister ? '注册并登录' : '登录')}}</view>
     <view class="switch" bindtap="toggleMode">{{isRegister ? '已有账号，去登录' : '没有账号？去注册'}}</view>
   </view>
 
