@@ -35,9 +35,12 @@ def main() -> None:
         session.refresh(user)
 
         exams = [
-            ("高等数学", TODAY + timedelta(days=12), "闭卷，第 1-7 章"),
-            ("线性代数", TODAY + timedelta(days=18), "开卷，带计算器"),
-            ("大学英语", TODAY + timedelta(days=24), "含听力"),
+            # 考试日期留足提前量（当天 +16/+24/+32 天），
+            # 避免演示当天临近考试或过期；最近一场仍小于 17.1 天，
+            # 预测页会继续显示“有点紧”和建议每天增加的分钟数。
+            ("高等数学", TODAY + timedelta(days=16), "闭卷，第 1-7 章"),
+            ("线性代数", TODAY + timedelta(days=24), "开卷，带计算器"),
+            ("大学英语", TODAY + timedelta(days=32), "含听力"),
         ]
         subjects_data = [
             ("高数·微分方程", 5, 300),
